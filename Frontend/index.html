@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Story Game</title>
+        <link rel="icon" href="src/pictures/logo.png"/>
+        <link rel="stylesheet" href="src/styles/style.css">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Vampiro+One&display=swap" rel="stylesheet">
+    </head>
+    <body class="bg-[url('src/pictures/Sky.png')] overflow-x-hidden overflow-y-hidden font-[vampiro_one] h-screen">
+        <span class="h-screen w-screen sky flex justify-center items-center overflow-x-hidden overflow-y-hidden">
+            <!--Background-->
+            <div class="animCloud absolute top-35 left--1440 overflow-x-hidden h-50 scale-200 w-2880 bg-[url('src/pictures/Background-Cloud.png')] bg-repeat-x"></div>
+            <img src="src/pictures/Plain-Background.png" alt="Plain-Background" class="pixelated absolute w-screen bottom-0">
+            <div class="absolute top-5 right-5 menu w-45 flex justify-around">
+                <!--nav button-->
+                <button  class="profile_menu p-2 border-5 rounded-2xl border-amber-300 bg-black hover:cursor-pointer hover:scale-105 hover:bg-amber-800 duration-500">
+                    <img src="src/pictures/profile.png" alt="param_wheel" class="profile h-13 duration-500 ease-in-out hover:translate-y-[-7%]">
+                </button>
+                <button class="menu_button p-2 border-5 rounded-2xl border-amber-300 bg-black hover:cursor-pointer hover:scale-105 hover:bg-amber-800 duration-500">
+                    <img src="src/pictures/parame.png" alt="param_wheel" class="h-13 hover:rotate-360 duration-500 ease-in-out ">
+                </button>
+            </div>
+            <nav class="flex items-center justify-between absolute">
+                <div class="flex-row items-center justify-center start_button">
+                    <h1 class="text-amber-300 bg-cover bg-center text-7xl hover:cursor-pointer hover:scale-105 hover:bg-amber-800 duration-500 border-amber-300 border-5 bg-black p-2 rounded-2xl">Lancer une partie</h1>
+                </div>
+                <div class="hidden difficulty w-250 justify-around">
+                    <a href="game.html?facile"><button type="button" class="text-green-500 bg-cover bg-center text-7xl hover:cursor-pointer hover:bg-gray-700 hover:scale-105 duration-500 border-green-500 border-5 bg-black p-2 rounded-2xl start_button">Facile</button></a>
+                    <a href="game.html?casual"><button type="button" class="text-amber-300 bg-cover bg-center text-7xl hover:cursor-pointer hover:bg-gray-700 hover:scale-105 duration-500 border-amber-300 border-5 bg-black p-2 rounded-2xl start_button">Casual</button></a>
+                    <a href="game.html?difficile"><button type="button" class="text-red-500 bg-cover bg-center text-7xl hover:cursor-pointer hover:bg-gray-700 hover:scale-105 duration-500 border-red-500 border-5 bg-black p-2 rounded-2xl start_button">Difficile</button></a>
+                </div>
+            </nav>
+            <button class="back hidden absolute top-5 left-5 text-red-500 bg-cover bg-center text-6xl h-20 hover:cursor-pointer hover:bg-gray-700 hover:scale-105 duration-500 border-red-500 border-5 bg-black p-2 rounded-2xl">Retour</button>
+            <section class="stats hidden font-sans">
+                <span id="stats-modal" class="darken">
+                    <div class="bg-[#C0F2F1] full-screen-preview">
+                        <div class="flex-col">
+                            <div class="flex gap-10">
+                                <div class="w-100 bg-amber-300 p-5 rounded-lg flex-col items-center justify-center text-black">
+                                    <h2>Death Count:</h2>
+                                    <p class="text-gray-700 text-lg death_count"></p>
+                                </div>
+                                <div class="w-100 bg-amber-300 p-5 rounded-lg flex items-center justify-center text-black">
+                                    <p class="text-gray-700 text-lg"></p>
+                                </div>
+                                <div class="w-100 bg-amber-300 p-5 rounded-lg flex items-center justify-center text-black">
+                                    <p class="text-gray-700 text-lg"></p>
+                                </div>    
+                            </div>
+                            <p class="absolute bottom-0 left-2/5">Click outside to close</p>
+                        </div>
+                    </div>
+                </span>
+            </section>
+            <section id="connection-modal" class="connection hidden z-10 font-sans">
+                        <div class="bg-[#C0F2F1] full-screen-preview z-20">
+                            <div class="flex-col justify-between items-center-safe">
+                                <div class="h-180 flex flex-col justify-around items-center">
+                                    <span class="gap-5 flex flex-col justify-center items-center">
+                                        <p class="w-105 text-2xl">Connectez vous pour enregistrer votre proggression et voir vos statistiques global.</p>
+                                        <h2 class="text-6xl">Se connecter</h2>
+                                    </span>
+                                    <span class="flex flex-col gap-2 text-black">
+                                        <p class="text-[#FFD230]">Email ou pseudo</p>
+                                        <input type="text" class="w-75 bg-gray-300 rounded-sm pl-2" placeholder="Email">
+                                        <p class="text-[#FFD230]">Mot De Passe</p>
+                                        <span class="flex items-center gap-2">    
+                                            <input type="password" class="w-75 bg-gray-300 rounded-sm pl-2" placeholder="Mot De Passe" id="myInput">
+                                            <button class="toggle_visibility h-5 w-5 rounded-sm bg-white hover:bg-gray-300">
+                                                <img src="src/pictures/Invisible-black.png" alt="visible-invisible" class="visibility">
+                                                <img src="src/pictures/Visible-white.png" alt="invisible-visible" class="invisibility hidden">
+                                            </button>
+                                        </span>
+                                    </span>
+                                    <p class="text-2xl">Nouveau par ici inscrivez vous <span class="text-blue-500 underline hover:text-fuchsia-700 hover:cursor-pointer">ici</span></p>
+                                </div>
+                                <p class="absolute bottom-0 left-2/5">Click outside to close</p>
+                            </div>
+                        </div>
+                    <span id="darken" class="darken"></span>
+                </section>
+                
+
+
+        </span>
+        <script type="module" src="src/script/script.js" defer></script>
+    </body>
+</html>

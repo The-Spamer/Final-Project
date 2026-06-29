@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Game</title>
+    <link rel="icon" href="src/pictures/logo.png"/>
+    <link rel="stylesheet" href="src/styles/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vampiro+One&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[url('src/pictures/Sky.png')] overflow-x-hidden overflow-y-hidden font-[vampiro_one] h-screen w-screen flex flex-col justify-center">
+    <span class="h-screen w-screen sky flex justify-center items-center relative">
+        <!-- Background -->
+        <div class="animCloud absolute top-35 left--1440 h-50 scale-200 w-2880 bg-[url('src/pictures/Background-Cloud.png')] bg-repeat-x"></div>
+        <img src="src/pictures/Plain-Background.png" alt="Plain-Background" class="pixelated absolute w-screen bottom-0">
+
+        <!-- Story Container -->
+        <div id="story-container" class="div h-100 w-150 p-2 border-5 rounded-2xl border-amber-300 bg-black relative top-[-15%] text-center flex items-center justify-center cursor-pointer z-10">
+            <p id="story-text" class="text-amber-300 text-6xl story">Bienvenue sur Story Game</p>
+            <img src="src/pictures/Down.png" alt="next" class="h-5 animate-bounce absolute bottom-5 right-5">
+        </div>
+
+        <!-- Combat UI -->
+        <nav id="combat-nav" class="hidden absolute bottom-20 w-450 flex justify-around z-20">
+            <button id="attaque" class="attaque p-2 border-5 rounded-2xl border-red-600 bg-black w-100 text-red-600 text-5xl hover:cursor-pointer hover:scale-105 duration-300">ATTAQUE</button>
+            <button id="bloque" class="bloque p-2 border-5 rounded-2xl border-blue-500 bg-black w-100 text-blue-500 text-5xl hover:cursor-pointer hover:scale-105 duration-300">BLOQUE</button>
+            <button id="soin" class="soin p-2 border-5 rounded-2xl border-green-500 bg-black w-100 text-green-500 text-5xl hover:cursor-pointer hover:scale-105 duration-300">SOIN</button>
+        </nav>
+
+        <!-- Player -->
+        <div class="character_poses z-10">
+            <img id="idle" src="src/pictures/Idle.gif" alt="Character" class="character absolute left-5 bottom-28 h-100">
+            <img id="attack-pose" src="src/pictures/Attaque.gif" class="attack absolute left-5 bottom-28 h-100 hidden">
+            <img id="block-pose" src="src/pictures/Bloque.gif" class="blok absolute left-5 bottom-28 h-100 hidden">
+            <img id="heal-pose" src="src/pictures/Soin.gif" class="heal absolute left-5 bottom-28 h-100 hidden">
+            
+            <div class="absolute left-28 bottom-100 w-60 h-7 bg-black border-4 border-white rounded overflow-hidden">
+                <div id="player-hp-bar" class="h-full bg-red-600 flex items-center justify-center text-white text-sm font-bold transition-all">100/100</div>
+            </div>
+        </div>
+
+        <!-- Enemy -->
+        <img id="enemy-sprite" src="src/pictures/Slime-Idle.gif" alt="Enemy" class="absolute right-32 bottom-60 h-80 transition-all">
+        <div class="absolute right-28 bottom-100 w-60 h-7 bg-black border-4 border-white rounded overflow-hidden">
+            <div id="enemy-hp-bar" class="h-full bg-red-600 flex items-center justify-center text-white text-sm font-bold transition-all">100/100</div>
+        </div>
+
+        <!-- Log -->
+        <div id="log" class="hidden absolute top-28 left-1/2 -translate-x-1/2 bg-black/90 text-amber-300 p-5 rounded-2xl max-w-lg text-center text-xl shadow-2xl"></div>
+    </span>
+</body>
+<script type="module" src="src/script/game.js" defer></script>
+</html>

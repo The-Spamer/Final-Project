@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+.sky {
+  animation: Day-Light-Cicle infinite backwards 120s ease-in-out;
+}
+@keyframes Day-Light-Cicle {
+  0%{
+    background-color: #59caffc4;
+  }
+  25%{
+    background-color: #31beffc4;
+  }
+  50%{
+    background-color: #00aeffc4;
+  }
+  75%{
+    background-color: #31beffc4
+  }
+  100%{
+    background-color: #59caffc4;
+  }
+}
+
+.animCloud {
+  animation: Cloud-Moove linear infinite backwards 30s;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+@keyframes Cloud-Moove {
+  100% {
+    transform: translateX(31.28%);
+  }
+}
+
+.story {
+    transition: opacity 1s ease-in-out;
+}
+
+.story.fade-out {
+    opacity: 0;
+}
